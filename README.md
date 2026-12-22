@@ -395,6 +395,4 @@ automatically.
 
 ## License
 
-See the upstream
-[Workflow Orchestrator](https://github.com/workfloworchestrator)
-organization for licensing terms.
+Licensed under the [Apache License, Version 2.0](LICENSE). Copyright 2024-2026 SURF.
