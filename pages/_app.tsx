@@ -5,6 +5,7 @@ import { SessionProvider } from 'next-auth/react';
 import { NextAdapter } from 'next-query-params';
 import App, { AppContext, AppProps } from 'next/app';
 import Head from 'next/head';
+import Router from 'next/router';
 import { QueryParamProvider } from 'use-query-params';
 
 import {
@@ -23,6 +24,7 @@ import {
     WfoErrorMonitoring,
     WfoErrorMonitoringProvider,
     WfoLogoSpinner,
+    WfoMenuItemLink,
     WfoPageTemplate,
     WfoToastsList,
     emptyOrchestratorConfig,
@@ -40,7 +42,25 @@ type AppOwnProps = { orchestratorConfig: OrchestratorConfig };
 // Add your own menu items here
 const addMenuItems = (
     defaultMenuItems: EuiSideNavItemType<object>[],
-): EuiSideNavItemType<object>[] => [...defaultMenuItems];
+): EuiSideNavItemType<object>[] => {
+    const isSelected = Router.pathname.startsWith('/nms');
+    return [
+        ...defaultMenuItems,
+        {
+            id: 'nms',
+            name: 'NMS',
+            href: '/nms',
+            isSelected,
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path="/nms"
+                    translationString="NMS"
+                    isSelected={isSelected}
+                />
+            ),
+        },
+    ];
+};
 
 function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
     const { orchestratorConfig } = pageProps;
